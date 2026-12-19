@@ -33,15 +33,16 @@ Kullanıcıları yönetmek için ekranda gösterilen talimatları izleyin.
 
 ### Test Etme
 
-Program, pytest kütüphanesi kullanılarak yazılmış birim testlerini içerir. Testleri çalıştırmak için pytest kurulu olmalıdır (gerekirse pip ile yükleyin):
+Program, pytest kütüphanesi kullanılarak yazılmış birim testlerini içerir. Testleri ve HTML kapsam raporunu üretmek için pytest-cov kurulu olmalıdır:
 ```bash
-pip install pytest
+pip install pytest-cov
 ```
 
-Testleri projenin kök dizininden şu komutla çalıştırabilirsiniz:
+Projenin kök dizininden testleri ve `registration/registration.py` kapsam raporunu şu komutla çalıştırabilirsiniz:
 ```bash
-pytest
+python -m pytest --cov=registration.registration --cov-report=term-missing --cov-report=html:htmlcov
 ```
+HTML raporu `htmlcov/index.html` dosyasına kaydedilir.
 ## Yazar
 
 Kodland
